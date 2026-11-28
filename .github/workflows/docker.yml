@@ -87,9 +87,13 @@ jobs:
       - name: Test backups and restores with ${{ matrix.database }}
         run: make test-backup-${{ matrix.database }}
 
+  # Pushes to Renovate's branches don't publish a branch image; the
+  # pull request run still builds the image without pushing it.
   build:
     needs: [check, get-version, test]
-    if: needs.check.outputs.changed == 'true'
+    if: >-
+      needs.check.outputs.changed == 'true' &&
+      !(github.event_name == 'push' && startsWith(github.ref, 'refs/heads/renovate/'))
     uses: jchonig/workflows/.github/workflows/docker-build.yml@main
     with:
       image_name: mmonit

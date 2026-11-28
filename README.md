@@ -174,7 +174,9 @@ push and pull request.
 
 * [Renovate](https://docs.renovatebot.com) opens pull requests for
   new base images (the lsiobase image is pinned by digest, so each
-  rebuild of it is a pull request) and GitHub Actions versions.
+  rebuild of it is a pull request) and GitHub Actions versions.  CI
+  tests and builds those pull requests but doesn't publish an image
+  for Renovate's branches.
 * New M/Monit releases appear on Renovate's Dependency Dashboard issue
   instead of as pull requests, because they need upgrade testing.
   Tick the release there to have Renovate open the pull request that

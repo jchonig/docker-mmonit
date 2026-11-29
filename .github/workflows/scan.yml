@@ -9,9 +9,13 @@ on:
   schedule:
     - cron: '17 9 * * *'
   workflow_dispatch:
-  push:
+  # Scan each image the build publishes from master, once it has been
+  # pushed; scanning on the push itself would race the build and scan
+  # the previous image.
+  workflow_run:
+    workflows: [Build and Push]
+    types: [completed]
     branches: [master]
-    paths: [Dockerfile]
 
 env:
   IMAGE: ghcr.io/jchonig/mmonit:latest
@@ -22,6 +26,11 @@ env:
 
 jobs:
   scan:
+    # Skip builds that failed or came from pull requests
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event != 'pull_request')
     runs-on: ubuntu-latest
     permissions:
       contents: read

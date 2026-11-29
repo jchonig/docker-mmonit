@@ -185,7 +185,8 @@ push and pull request.
   image has Alpine package updates; the image runs `apk upgrade` when
   it is built.  Run the Build and Push workflow by hand with `force`
   to push anyway.
-* A daily scan runs [Trivy](https://trivy.dev) on the published image,
+* A scan runs [Trivy](https://trivy.dev) daily, and after each build
+  from the default branch, on the published image,
   with the database clients that are installed at startup added, and
   reports fixable HIGH and CRITICAL vulnerabilities in the repository's
   Security tab.  The scan fails while any are found; a rebuild fixes

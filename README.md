@@ -181,7 +181,7 @@ push and pull request.
   instead of as pull requests, because they need upgrade testing.
   Tick the release there to have Renovate open the pull request that
   updates `VERSION`.
-* The weekly scheduled build only builds and pushes when the published
+* The daily scheduled build only builds and pushes when the published
   image has Alpine package updates; the image runs `apk upgrade` when
   it is built.  Run the Build and Push workflow by hand with `force`
   to push anyway.

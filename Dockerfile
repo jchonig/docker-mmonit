@@ -1,4 +1,4 @@
-FROM lsiobase/alpine:3.24@sha256:9c6e3858551c37815ea3362494e1e316bf7f204e8303ff73c860fedbb291882a
+FROM lsiobase/alpine:3.24@sha256:a57dfeed7fa7f1c4ae4586fc6ec694bd8d05e5874ed6e8cb77cc245899e26b64
 
 ARG mmonit_version
 ARG mmonit_os=alpine

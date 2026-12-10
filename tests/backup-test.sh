@@ -90,7 +90,7 @@ schema="/opt/mmonit-${mmonit_version}/db/mmonit-schema.${db_type%3}"
 
 docker build -q ${platform} -t "${test_image}" - > /dev/null <<EOF || die "Unable to build ${test_image}"
 FROM ${image}
-RUN rm /etc/s6-overlay/s6-rc.d/user/contents.d/mmonit /etc/s6-overlay/s6-rc.d/user/contents.d/svc-cron
+RUN rm /etc/s6-overlay/user-bundles.d/user/contents.d/mmonit /etc/s6-overlay/user-bundles.d/user/contents.d/svc-cron
 EOF
 
 docker network create "${name}" > /dev/null || die "Unable to create network ${name}"

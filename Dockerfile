@@ -22,12 +22,10 @@ ENV \
 WORKDIR /opt
 
 # Add configuration files
-COPY root /
+COPY --chmod=u=rwX,go=rX root /
 
 # Set up
 RUN \
-	echo "*** fix directory modes copied from the build context ***" && \
-	chmod go+rx /etc /etc/logrotate.d /etc/periodic /etc/s6-overlay && \
 	echo "*** upgrade base packages ***" && \
         apk upgrade --no-cache && \
 	echo "*** install utilities needed ****" && \

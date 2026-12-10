@@ -64,13 +64,16 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.mmonit.outputs.version }}
+      series: ${{ steps.mmonit.outputs.series }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Get M/Monit version
         id: mmonit
         run: |
           VERSION=$(cat VERSION)
+          IFS=. read -r major minor _ <<< "${VERSION}"
           echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"
+          echo "series=${major}.${minor}" >> "${GITHUB_OUTPUT}"
           echo "Building M/Monit version $VERSION"
 
   test:
@@ -100,6 +103,7 @@ jobs:
       build_args: mmonit_version=${{ needs.get-version.outputs.version }}
       tags: |
         type=raw,value=${{ needs.get-version.outputs.version }},enable=${{ github.ref == 'refs/heads/master' }}
+        type=raw,value=${{ needs.get-version.outputs.series }},enable=${{ github.ref == 'refs/heads/master' }}
         type=raw,value=latest,enable=${{ github.ref == 'refs/heads/master' }}
         type=ref,event=branch,enable=${{ github.ref != 'refs/heads/master' }}
     secrets:

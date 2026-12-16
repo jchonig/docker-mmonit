@@ -4,9 +4,16 @@ A container running [M/Monit](https://mmonit.com).
 
 Image hosted at: `ghcr.io/jchonig/mmonit`
 
+Tags:
+
+* `latest`: the newest build.
+* `4.4.0`: the newest build with that M/Monit version.
+* `4.4`: the newest build in that M/Monit series. Pin this to get
+  rebuilds and fixes without moving to a new M/Monit series.
+
 The `backup-*` tags are no longer published, and `backup-4.4.0` has
 been removed. Backups are now in the main image, so use the version
-tags (for example `4.4.0`) or `latest`.
+tags or `latest`.
 
 ## Usage
 
